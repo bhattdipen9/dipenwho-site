@@ -1,5 +1,197 @@
 [
   {
+    "id": "amd",
+    "title": "AMD Equity Research",
+    "category": "equity",
+    "kind": "Equity research",
+    "date": "November 2026",
+    "summary": "A bottom-up forecast of AMD’s data-center business, contract by contract, tested against consensus before making a call.",
+    "question": "After building AMD’s data-center revenue from its customer contracts, is there a robust difference from consensus?",
+    "role": "Independent research, produced with my AI-assisted equity research workflow",
+    "methods": [
+      "Contract-by-contract revenue build",
+      "Consensus and reverse DCF",
+      "Excel 3-statement model",
+      "Bias and red-team review"
+    ],
+    "takeaway": "No call: our FY2027–28 EPS sits below consensus, but the gap disappears within the range the evidence allows.",
+    "overview": [
+      "A full equity research report on Advanced Micro Devices (NASDAQ: AMD), as of the 27 November 2026 close. FY2028 Data Center revenue is built gigawatt by gigawatt from AMD’s customer contracts, and FY2029–30 from AMD’s share of AI-chip spending.",
+      "Every judgement is set to a neutral value and tested at its cautious and generous ends. Because the forecast difference does not survive that range, the report makes no call and lists what to watch instead. The files include a broker-format company report, the full 16-section report and the Excel model of record. Not investment advice."
+    ],
+    "cover": {
+      "label": "NASDAQ: AMD",
+      "headline": "Advanced Micro Devices",
+      "sub": "AI data-center demand, gigawatt by gigawatt",
+      "tone": "ink"
+    },
+    "repo": "equity-research-workflow",
+    "repo_url": "https://github.com/bhattdipen9/equity-research-workflow/tree/main/research/AMD/2026-11-28",
+    "browse_repo": false,
+    "files": [
+      {
+        "name": "AMD Company Report.pdf",
+        "src": "/files/amd/company-report.pdf",
+        "label": "Company report",
+        "github": "research/AMD/2026-11-28/Advanced Micro Devices (AMD) - Company Report 2026-11-28.pdf"
+      },
+      {
+        "name": "AMD Equity Research Report.pdf",
+        "src": "/files/amd/full-report.pdf",
+        "label": "Full research report",
+        "github": "research/AMD/2026-11-28/Advanced Micro Devices (AMD) Equity Research Report 2026-11-28.pdf"
+      },
+      {
+        "name": "AMD Model.xlsx",
+        "src": "/files/amd/model.xlsx",
+        "label": "Financial model (Excel)",
+        "github": "research/AMD/2026-11-28/06_model/AMD Model.xlsx"
+      },
+      {
+        "name": "AMD Model.pdf",
+        "src": "/files/amd/model.pdf",
+        "label": "Financial model (print)",
+        "github": "research/AMD/2026-11-28/06_model/AMD Model.pdf"
+      }
+    ]
+  },
+  {
+    "id": "strl",
+    "title": "Sterling Infrastructure Equity Research",
+    "category": "equity",
+    "kind": "Equity research",
+    "date": "November 2026",
+    "summary": "Data-center site work, electrical mix and contract timing for Sterling Infrastructure (NASDAQ: STRL), and what the price already assumes.",
+    "question": "After a 73% fall from its high, does Sterling’s price misjudge the data-center build-out?",
+    "role": "Independent research, produced with my AI-assisted equity research workflow",
+    "methods": [
+      "Segment mix and margin build",
+      "Reverse DCF",
+      "Excel 3-statement model",
+      "Scenario range"
+    ],
+    "takeaway": "No call: our FY2027 EPS is 5.4% below consensus, inside the 10% threshold, and the price already assumes the boom fades.",
+    "overview": [
+      "A full equity research report on Sterling Infrastructure (NASDAQ: STRL), as of the 27 November 2026 close. It examines how the fast-growing electrical business (CEC) changes segment margins, and how much of $2.0bn of unsigned awards could start late.",
+      "At $272.25 the stock trades on 9.8x FY2027 consensus EPS and the price implies cash-flow growth of only about 6% a year. With a base value of $257 and a scenario range of $127 to $354, the view is not different enough from the market’s to make a call. The files include a broker-format company report, the full 16-section report and the Excel model of record. Not investment advice."
+    ],
+    "cover": {
+      "label": "NASDAQ: STRL",
+      "headline": "Sterling Infrastructure",
+      "sub": "Site development for the data-center build-out",
+      "tone": "rust"
+    },
+    "repo": "equity-research-workflow",
+    "repo_url": "https://github.com/bhattdipen9/equity-research-workflow/tree/main/research/STRL/2026-11-27",
+    "browse_repo": false,
+    "files": [
+      {
+        "name": "Sterling Company Report.pdf",
+        "src": "/files/strl/company-report.pdf",
+        "label": "Company report",
+        "github": "research/STRL/2026-11-27/Sterling Infrastructure (STRL) - Company Report 2026-11-28.pdf"
+      },
+      {
+        "name": "Sterling Equity Research Report.pdf",
+        "src": "/files/strl/full-report.pdf",
+        "label": "Full research report",
+        "github": "research/STRL/2026-11-27/Sterling Infrastructure (STRL) Equity Research Report 2026-11-27.pdf"
+      },
+      {
+        "name": "Sterling Model.xlsx",
+        "src": "/files/strl/model.xlsx",
+        "label": "Financial model (Excel)",
+        "github": "research/STRL/2026-11-27/06_model/Sterling Model.xlsx"
+      },
+      {
+        "name": "Sterling Model.pdf",
+        "src": "/files/strl/model.pdf",
+        "label": "Financial model (print)",
+        "github": "research/STRL/2026-11-27/06_model/Sterling Model.pdf"
+      }
+    ]
+  },
+  {
+    "id": "equity-research-workflow",
+    "title": "Equity Research Workflow",
+    "category": "workflow",
+    "kind": "Research system",
+    "date": "November 2026",
+    "summary": "A gated, ten-phase equity research process for Claude Code: from filings to a traceable view, or an honest “no call”.",
+    "question": "Can a research process be built so that every number is traceable and a rating is issued only when there is a real edge?",
+    "role": "Designed and built, using Claude Code",
+    "methods": [
+      "Pass/fail gate per phase",
+      "Critical factors and consensus",
+      "Valuation and catalysts",
+      "Red team and numbers audit"
+    ],
+    "takeaway": "Each phase must pass its gate before the next; if the evidence shows no edge, the workflow says so instead of forcing a rating.",
+    "overview": [
+      "Give it a ticker and it runs a professional research process based on the CFA Institute / AnalystSolutions Equity Analyst Skills course: data foundation, company and industry analysis, governance, critical factors, expectations, information edge, forecast model, valuation, catalysts, red team, report and quality gate.",
+      "Specialist agents read filings forensically, hunt for disconfirming evidence, scan a year of news, build the opposing case without seeing our conclusion, and re-derive every number. The repository includes the full Sterling (STRL) and AMD runs; the licensed course materials and Capital IQ data are not included."
+    ],
+    "cover": {
+      "label": "Workflow",
+      "headline": "Equity Research Workflow",
+      "sub": "Ten gated phases · traceable · honest calls",
+      "tone": "slate"
+    },
+    "repo": "equity-research-workflow",
+    "browse_repo": true,
+    "files": [
+      {
+        "name": "README.md",
+        "src": "https://raw.githubusercontent.com/bhattdipen9/equity-research-workflow/main/README.md",
+        "label": "How the workflow works",
+        "github": "README.md"
+      }
+    ]
+  },
+  {
+    "id": "financial-modeling-workflow",
+    "title": "Financial Modeling Workflow",
+    "category": "workflow",
+    "kind": "Modeling system",
+    "date": "November 2026",
+    "summary": "Excel equity-research models built to one house style from SEC data: 3-statement model, FCFE DCF, comps and scenario drivers.",
+    "question": "How can every company model be built the same way, reconciled to the 10-K, and checked before anyone reads it?",
+    "role": "Designed and built, using Claude Code",
+    "methods": [
+      "SEC XBRL historicals",
+      "Regime-change beta and CAPM",
+      "Comparable companies",
+      "Driver sensitivity and scenarios"
+    ],
+    "takeaway": "Five live-formula models (Netflix, Disney, nVent, Sterling, AMD), each reconciled to the filings and showing ALL CHECKS OK.",
+    "overview": [
+      "Four Claude Code skills build an equity-research model in Excel for any public company: a house style, SEC historicals reconciled to the 10-K, valuation inputs (risk-free rate, Damodaran ERP, regime-change beta, comps from the 10-K and proxy peer group) and an end-to-end build.",
+      "Each model has a cover, index, summary, assumptions with historical context, scenarios chosen by driver sensitivity, a vertical 3-statement model, FCFE DCF, comps, beta and integrity checks, plus a printable PDF and a blank skeleton. Open any model below in the viewer."
+    ],
+    "cover": {
+      "label": "Workflow",
+      "headline": "Financial Modeling Workflow",
+      "sub": "SEC data → Excel model → DCF and comps",
+      "tone": "green"
+    },
+    "repo": "financial-modeling-workflow",
+    "browse_repo": true,
+    "files": [
+      {
+        "name": "README.md",
+        "src": "https://raw.githubusercontent.com/bhattdipen9/financial-modeling-workflow/main/README.md",
+        "label": "Overview",
+        "github": "README.md"
+      },
+      {
+        "name": "WORKFLOW.md",
+        "src": "https://raw.githubusercontent.com/bhattdipen9/financial-modeling-workflow/main/WORKFLOW.md",
+        "label": "Step-by-step guide",
+        "github": "WORKFLOW.md"
+      }
+    ]
+  },
+  {
     "id": "nvent",
     "title": "nVent Equity Research",
     "category": "equity",
@@ -8,17 +200,31 @@
     "summary": "AI data-center electrification, operating forecasts and valuation for nVent Electric (NYSE: NVT).",
     "question": "How does AI infrastructure demand translate into nVent’s operating outlook and valuation?",
     "role": "Independent research",
-    "methods": ["Operating forecasts", "Scenario analysis", "P/E and DCF valuation"],
+    "methods": [
+      "Operating forecasts",
+      "Scenario analysis",
+      "P/E and DCF valuation"
+    ],
     "takeaway": "The report separates a constructive operating thesis from a more restrained valuation conclusion.",
     "overview": [
       "An equity research report examining nVent’s role in AI data-center electrification, power management, cooling, and systems protection.",
       "The June 2026 report develops an investment thesis, operating forecasts, valuation analysis, and a DCF cross-check. Dates and assumptions refer to the original document."
     ],
-    "cover": {"label": "NYSE: NVT", "headline": "nVent Electric", "sub": "Systems protection at the center of AI electrification", "tone": "blue"},
+    "cover": {
+      "label": "NYSE: NVT",
+      "headline": "nVent Electric",
+      "sub": "Systems protection at the center of AI electrification",
+      "tone": "blue"
+    },
     "repo": "nVent-Equity-Research",
     "browse_repo": false,
     "files": [
-      {"name": "nVent Equity Research Report.md", "src": "/files/nvent/report.md", "label": "Full research report", "github": "report/nVent-Equity-Research-Report.md"}
+      {
+        "name": "nVent Equity Research Report.md",
+        "src": "/files/nvent/report.md",
+        "label": "Full research report",
+        "github": "report/nVent-Equity-Research-Report.md"
+      }
     ]
   },
   {
@@ -30,17 +236,31 @@
     "summary": "A survey of 35 studies on whether sustainable investing changes corporate behavior or mainly reprices assets.",
     "question": "Does sustainable investing change corporate behavior, or primarily reprice financial assets?",
     "role": "Coauthored literature survey",
-    "methods": ["Review of 35 studies", "Cost-of-capital framework", "Divestment vs. engagement"],
+    "methods": [
+      "Review of 35 studies",
+      "Cost-of-capital framework",
+      "Divestment vs. engagement"
+    ],
     "takeaway": "Evidence for price effects is more consistent; engagement shows stronger evidence of operational change than unconditional exit.",
     "overview": [
       "A coauthored survey of 35 theoretical and empirical studies examining sustainable investing through two links: its effect on financing costs, and the resulting effect on corporate behavior.",
       "The paper compares divestment, ESG integration, and shareholder engagement. Written by Dipen Bhatt, Amanda Arthur, Shanshan Wang, and Hanbing Yang for Topics in Quantitative Finance at WashU Olin. The full paper includes its generative-AI disclosure."
     ],
-    "cover": {"label": "Survey paper", "headline": "Capital, climate, change?", "sub": "Divestment · ESG integration · Engagement", "tone": "green"},
+    "cover": {
+      "label": "Survey paper",
+      "headline": "Capital, climate, change?",
+      "sub": "Divestment · ESG integration · Engagement",
+      "tone": "green"
+    },
     "repo": "sustainable-investing-survey-paper",
     "browse_repo": false,
     "files": [
-      {"name": "Sustainable Investing Survey Paper.md", "src": "/files/sustainable/report.md", "label": "Full paper", "github": "README.md"}
+      {
+        "name": "Sustainable Investing Survey Paper.md",
+        "src": "/files/sustainable/report.md",
+        "label": "Full paper",
+        "github": "README.md"
+      }
     ]
   },
   {
@@ -52,17 +272,32 @@
     "summary": "Energy-efficient residential design, solar sizing and life-cycle costing for a household in Nepal.",
     "question": "How can efficient design and renewable energy reduce a Nepalese household’s energy needs?",
     "role": "Six-person undergraduate research team",
-    "methods": ["Building materials", "Solar sizing", "Life-cycle costing", "Water and waste systems"],
+    "methods": [
+      "Building materials",
+      "Solar sizing",
+      "Life-cycle costing",
+      "Water and waste systems"
+    ],
     "takeaway": "A residential feasibility study combining energy demand, renewable supply, building systems, and economic analysis.",
     "overview": [
       "A civil engineering team project at Thapathali Campus, Tribhuvan University, investigating zero-energy residential building design in Nepal.",
       "The report studies energy-efficient materials and appliances, geothermal heat-pump feasibility, solar-panel sizing, rainwater harvesting, solid-waste management, and economic analysis. Prepared by Devashish Singh, Devesh Gyawali, Dipen Bhatt, Garima Bhusal, Gaurav Basnet, and Ishwara Gautam."
     ],
-    "cover": {"label": "Engineering", "headline": "Zero Energy Building", "sub": "Efficiency · Renewables · Building design", "tone": "sand"},
+    "cover": {
+      "label": "Engineering",
+      "headline": "Zero Energy Building",
+      "sub": "Efficiency · Renewables · Building design",
+      "tone": "sand"
+    },
     "repo": "zero-energy-building-research",
     "browse_repo": false,
     "files": [
-      {"name": "Zero Energy Building Report.md", "src": "/files/building/report.md", "label": "Final project report", "github": "README.md"}
+      {
+        "name": "Zero Energy Building Report.md",
+        "src": "/files/building/report.md",
+        "label": "Final project report",
+        "github": "README.md"
+      }
     ]
   }
 ]

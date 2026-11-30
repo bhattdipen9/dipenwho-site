@@ -22,6 +22,9 @@
   --cover-blue: #1f3b5c;
   --cover-green: #23463a;
   --cover-sand: #6b4f2a;
+  --cover-ink: #2a2a3d;
+  --cover-rust: #6e3524;
+  --cover-slate: #34444f;
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
@@ -166,6 +169,9 @@ a:hover .link-arrow .i, .link-arrow:hover .i { transform: translateX(3px); }
 .cover-blue { background: var(--cover-blue); }
 .cover-green { background: var(--cover-green); }
 .cover-sand { background: var(--cover-sand); }
+.cover-ink { background: var(--cover-ink); }
+.cover-rust { background: var(--cover-rust); }
+.cover-slate { background: var(--cover-slate); }
 .cover-label {
   position: absolute; top: 20px; left: 24px; font: 500 11px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase;
   padding: 6px 9px; border: 1px solid rgba(255,255,255,.28); border-radius: 999px;

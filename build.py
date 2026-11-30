@@ -36,7 +36,7 @@ EMAIL = load_email()
 NAV = [("Work", "/projects/"), ("Tools", "/tone-analyzer/"), ("Vlogs", "/vlogs/"),
        ("About", "/about/"), ("Contact", "/contact/")]
 
-CATEGORIES = {"equity": "Equity research", "academic": "Academic research", "engineering": "Engineering"}
+CATEGORIES = {"equity": "Equity research", "workflow": "Systems & workflows", "academic": "Academic research", "engineering": "Engineering"}
 
 e = html.escape
 
@@ -240,13 +240,13 @@ def build_home(projects):
 def build_projects(projects):
     used = [c for c in CATEGORIES if any(p["category"] == c for p in projects)]
     chips = '<button class="chip" data-filter="all" aria-pressed="true">All</button>' + "".join(
-        f'<button class="chip" data-filter="{c}" aria-pressed="false">{CATEGORIES[c]}</button>' for c in used)
+        f'<button class="chip" data-filter="{c}" aria-pressed="false">{e(CATEGORIES[c])}</button>' for c in used)
     cards = "".join(card(p) for p in projects)
     body = f"""
 <section class="container page-head">
   <p class="eyebrow">Work</p>
   <h1>Projects &amp; research</h1>
-  <p class="lead">Equity research, academic research and engineering work. Each project opens with the question, approach and takeaway, and the full files can be read right on the page.</p>
+  <p class="lead">Equity research, research and modeling workflows, academic research and engineering work. Each project opens with the question, approach and takeaway, and the full files can be read right on the page.</p>
 </section>
 <section class="container section tight">
   <div class="chips" role="group" aria-label="Filter projects">{chips}<span class="sr" id="filter-status" aria-live="polite"></span></div>
@@ -266,7 +266,7 @@ def build_projects(projects):
 def build_project(p, prev_p, next_p):
     methods = "".join(f"<li>{e(m)}</li>" for m in p["methods"])
     overview = "".join(f"<p>{e(x)}</p>" for x in p["overview"])
-    repo_url = f"{GITHUB}/{p['repo']}"
+    repo_url = p.get("repo_url") or f"{GITHUB}/{p['repo']}"
     manifest = {"repo": f"bhattdipen9/{p['repo']}", "branch": p.get("branch", "main"),
                 "browseRepo": p.get("browse_repo", False), "files": p["files"]}
     nav = ""
