@@ -112,6 +112,62 @@
     ]
   },
   {
+    "id": "nvent",
+    "title": "nVent Equity Research",
+    "category": "equity",
+    "kind": "Equity research",
+    "date": "November 2026",
+    "summary": "Whether nVent’s own order intake, not data-center demand overall, sets its 2027 growth, and what the price already reflects.",
+    "question": "With data-center demand still accelerating, why have nVent’s orders slowed, and does consensus depend on them re-accelerating?",
+    "role": "Independent research, produced with my AI-assisted equity research workflow",
+    "methods": [
+      "Orders vs. sales and backlog analysis",
+      "Consensus-implied orders",
+      "Excel 3-statement model",
+      "Scenario range"
+    ],
+    "takeaway": "No call: our FY2027 EPS is 3.1% below consensus and the price sits near our base value; the real gap is with sell-side price targets.",
+    "overview": [
+      "A full equity research report on nVent Electric (NYSE: NVT), as of the 25 November 2026 close. Organic orders grew about 65%, 30% and 40% from Q3 2025 to Q1 2026, then only low double digits in Q2 and Q3 2026, while filed backlog stayed flat at $2.5–2.6bn.",
+      "Our FY2027 adjusted EPS of $6.81 is 3.1% below the $7.03 consensus, and at $103.71 the price is close to our base value of $100.50 (scenario range $64.32 to $144.11), so the report makes no call. The next test is Q4 2026 orders and the first 2027 guidance. The files include the full 16-section report, the short summary and the Excel model of record. Not investment advice."
+    ],
+    "cover": {
+      "label": "NYSE: NVT",
+      "headline": "nVent Electric",
+      "sub": "Orders, backlog and the data-center cycle",
+      "tone": "blue"
+    },
+    "repo": "equity-research-workflow",
+    "repo_url": "https://github.com/bhattdipen9/equity-research-workflow/tree/main/research/NVT/2026-11-26",
+    "browse_repo": false,
+    "files": [
+      {
+        "name": "nVent Equity Research Report - Full.pdf",
+        "src": "/files/nvent/full-report.pdf",
+        "label": "Full research report",
+        "github": "research/NVT/2026-11-26/nVent (NVT) Equity Research Report - Full 2026-11-26.pdf"
+      },
+      {
+        "name": "nVent Equity Research Report.pdf",
+        "src": "/files/nvent/summary-report.pdf",
+        "label": "Short report",
+        "github": "research/NVT/2026-11-26/nVent (NVT) Equity Research Report 2026-11-26.pdf"
+      },
+      {
+        "name": "nVent Model.xlsx",
+        "src": "/files/nvent/model.xlsx",
+        "label": "Financial model (Excel)",
+        "github": "research/NVT/2026-11-26/excel_model/nVent Model.xlsx"
+      },
+      {
+        "name": "nVent Model.pdf",
+        "src": "/files/nvent/model.pdf",
+        "label": "Financial model (print)",
+        "github": "research/NVT/2026-11-26/excel_model/nVent Model.pdf"
+      }
+    ]
+  },
+  {
     "id": "equity-research-workflow",
     "title": "Equity Research Workflow",
     "category": "workflow",
@@ -188,42 +244,6 @@
         "src": "https://raw.githubusercontent.com/bhattdipen9/financial-modeling-workflow/main/WORKFLOW.md",
         "label": "Step-by-step guide",
         "github": "WORKFLOW.md"
-      }
-    ]
-  },
-  {
-    "id": "nvent",
-    "title": "nVent Equity Research",
-    "category": "equity",
-    "kind": "Equity research",
-    "date": "June 2026",
-    "summary": "AI data-center electrification, operating forecasts and valuation for nVent Electric (NYSE: NVT).",
-    "question": "How does AI infrastructure demand translate into nVent’s operating outlook and valuation?",
-    "role": "Independent research",
-    "methods": [
-      "Operating forecasts",
-      "Scenario analysis",
-      "P/E and DCF valuation"
-    ],
-    "takeaway": "The report separates a constructive operating thesis from a more restrained valuation conclusion.",
-    "overview": [
-      "An equity research report examining nVent’s role in AI data-center electrification, power management, cooling, and systems protection.",
-      "The June 2026 report develops an investment thesis, operating forecasts, valuation analysis, and a DCF cross-check. Dates and assumptions refer to the original document."
-    ],
-    "cover": {
-      "label": "NYSE: NVT",
-      "headline": "nVent Electric",
-      "sub": "Systems protection at the center of AI electrification",
-      "tone": "blue"
-    },
-    "repo": "nVent-Equity-Research",
-    "browse_repo": false,
-    "files": [
-      {
-        "name": "nVent Equity Research Report.md",
-        "src": "/files/nvent/report.md",
-        "label": "Full research report",
-        "github": "report/nVent-Equity-Research-Report.md"
       }
     ]
   },
