@@ -257,6 +257,12 @@ def build_projects(projects):
     <span class="muted">An ETF model portfolio for the University of Washington endowment, tracked daily against its objective, benchmark and policy.</span>
     <span class="link-arrow">Open {icon('arrow')}</span>
   </a>
+  <a class="tool-row" href="/factor-dashboard/">
+    <span class="eyebrow">Live dashboard</span>
+    <strong>Equity factor research</strong>
+    <span class="muted">Momentum, volatility and liquidity factors on ten large U.S. stocks: study results and a live out-of-sample test.</span>
+    <span class="link-arrow">Open {icon('arrow')}</span>
+  </a>
   <a class="tool-row" href="/tone-analyzer/">
     <span class="eyebrow">Interactive tool</span>
     <strong>ER Tone Analyzer</strong>
@@ -453,6 +459,23 @@ def build_dashboard():
          head_extra='<link rel="stylesheet" href="/endowment-dashboard/css/dashboard.css">', scripts=scripts)
 
 
+def build_factor_dashboard():
+    app = (ROOT / "content" / "factor-app.html").read_text(encoding="utf-8")
+    body = f"""
+<section class="container page-head">
+  <p class="eyebrow">Live research dashboard</p>
+  <h1>Equity factor research</h1>
+  <p class="lead">Do simple price-based factors (momentum, low volatility, liquidity) rank next-month returns across ten large U.S. stocks, and does a long-short portfolio built on them survive trading costs? The study's results, plus a live out-of-sample test that has run the same rules on new data every trading day since the study ended.</p>
+</section>
+<div class="container">{app}</div>
+"""
+    scripts = ('<script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>'
+               '<script defer src="/factor-dashboard/js/factor.js"></script>')
+    page("/factor-dashboard/", "Equity factor research", body, active="Tools",
+         description="Momentum, volatility and liquidity factors on ten large U.S. stocks: study results and a live out-of-sample test, updated daily.",
+         head_extra='<link rel="stylesheet" href="/endowment-dashboard/css/dashboard.css">', scripts=scripts)
+
+
 def build_404():
     body = """
 <section class="container page-head notfound">
@@ -465,7 +488,7 @@ def build_404():
 
 
 def build_meta(projects):
-    paths = ["/", "/projects/", "/tone-analyzer/", "/endowment-dashboard/", "/about/", "/contact/", "/vlogs/"] + [
+    paths = ["/", "/projects/", "/tone-analyzer/", "/endowment-dashboard/", "/factor-dashboard/", "/about/", "/contact/", "/vlogs/"] + [
         f"/projects/{p['id']}/" for p in projects]
     urls = "".join(f"<url><loc>{SITE}{u}</loc></url>" for u in paths)
     (OUT / "sitemap.xml").write_text(
@@ -490,6 +513,7 @@ def main():
     build_vlogs()
     build_tone()
     build_dashboard()
+    build_factor_dashboard()
     build_404()
     build_meta(projects)
     print(f"Built {len(projects)} projects into {OUT}" + ("" if EMAIL else " (no email set: email links left out)"))

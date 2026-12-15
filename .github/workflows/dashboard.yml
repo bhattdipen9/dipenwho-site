@@ -1,4 +1,4 @@
-# Refreshes the UW endowment model-portfolio dashboard after each U.S. trading day.
+# Refreshes the UW endowment and equity factor dashboards after each U.S. trading day.
 # Runs dashboard/engine.py, which writes static/ and docs/endowment-dashboard/data.json; commits only that data.
 name: Update endowment dashboard
 on:
@@ -24,11 +24,13 @@ jobs:
       - run: pip install -r dashboard/requirements.txt
       - name: Run the engine (retry once if the price download fails)
         run: python dashboard/engine.py || (sleep 60 && python dashboard/engine.py)
+      - name: Run the factor engine (retry once if the price download fails)
+        run: python dashboard/factor_engine.py || (sleep 60 && python dashboard/factor_engine.py)
       - name: Commit the new data
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add static/endowment-dashboard/data.json docs/endowment-dashboard/data.json
+          git add static/endowment-dashboard/data.json docs/endowment-dashboard/data.json static/factor-dashboard/data.json docs/factor-dashboard/data.json
           if git diff --cached --quiet; then echo "No change"; exit 0; fi
           git commit -m "Dashboard data as of $(python -c 'import json;print(json.load(open("docs/endowment-dashboard/data.json"))["asof"])')"
           git push

@@ -1,0 +1,60 @@
+<div class="dash" id="dash" aria-busy="true">
+  <div class="dash-bar"><p class="dash-asof" id="asof">Loading the latest data…</p></div>
+  <p class="dash-note" role="note"><strong>Research prototype, not investment advice.</strong> Ten hand-picked large U.S. stocks (AAPL, MSFT, NVDA, AMZN, GOOGL, META, JPM, XOM, UNH, PG), so selection and survivorship bias are severe. Long-short results ignore borrow and financing costs. Prices: Yahoo Finance adjusted closes, updated after each U.S. trading day.</p>
+
+  <nav class="dash-toc" aria-label="Sections">
+    <a href="#s-summary">1 Summary</a><a href="#s-live">2 Live out-of-sample</a><a href="#s-signals">3 Current signals</a>
+    <a href="#s-study">4 Study results</a><a href="#s-factors">5 Factor evidence</a><a href="#s-robust">6 Robustness</a><a href="#s-method">7 Method</a>
+  </nav>
+
+  <section class="dash-sec" id="s-summary">
+    <h2><span>1</span> Summary</h2>
+    <div class="dash-kpis" id="kpis"></div>
+    <div class="dash-commentary" id="commentary"></div>
+  </section>
+
+  <section class="dash-sec" id="s-live">
+    <h2><span>2</span> Live out-of-sample test (new data after the study)</h2>
+    <figure class="dash-fig"><figcaption>Growth of $1 since the study ended (long-short, after 10 bp costs; SPY shown for context only)</figcaption><div class="dash-chart tall"><canvas id="c-live" role="img" aria-label="Live equity curves of momentum and composite long-short portfolios and SPY"></canvas></div></figure>
+    <div class="dash-tablewrap"><table class="dash-table" id="t-live"><caption>Monthly positions and returns (signal at month-end, held the next month)</caption></table></div>
+  </section>
+
+  <section class="dash-sec" id="s-signals">
+    <h2><span>3</span> Current signals</h2>
+    <div class="dash-tablewrap"><table class="dash-table" id="t-signals"><caption>Factor values at the latest completed month-end</caption></table></div>
+  </section>
+
+  <section class="dash-sec" id="s-study">
+    <h2><span>4</span> Study results: holdout January 2021 – March 2026 signals</h2>
+    <figure class="dash-fig"><figcaption>Cumulative net return of the long-short portfolios (63 months, 10 bp costs)</figcaption><div class="dash-chart tall"><canvas id="c-study" role="img" aria-label="Cumulative holdout returns of three strategies"></canvas></div></figure>
+    <div class="dash-tablewrap"><table class="dash-table" id="t-study"><caption>Holdout performance</caption></table></div>
+  </section>
+
+  <section class="dash-sec" id="s-factors">
+    <h2><span>5</span> Factor evidence</h2>
+    <div class="dash-two">
+      <div class="dash-tablewrap"><table class="dash-table" id="t-ic"><caption>Rank information coefficient (IC) with next-month returns, holdout</caption></table></div>
+      <figure class="dash-fig"><figcaption id="q-cap">Average next-month return by factor quintile (holdout)</figcaption>
+        <div class="dash-seg" role="group" aria-label="Factor" id="q-seg"></div>
+        <div class="dash-chart"><canvas id="c-quint" role="img" aria-label="Average next-month return by factor quintile"></canvas></div></figure>
+    </div>
+    <figure class="dash-fig"><figcaption>Momentum rank IC each month, 2016–2026 (above zero = momentum ranked next month's returns correctly)</figcaption><div class="dash-chart"><canvas id="c-mic" role="img" aria-label="Monthly momentum information coefficient"></canvas></div><p class="dash-small" id="mic-note"></p></figure>
+  </section>
+
+  <section class="dash-sec" id="s-robust">
+    <h2><span>6</span> Robustness of the validation-selected model</h2>
+    <div class="dash-two">
+      <div class="dash-tablewrap"><table class="dash-table" id="t-cost"><caption>Trading-cost sensitivity</caption></table></div>
+      <div class="dash-tablewrap"><table class="dash-table" id="t-sub"><caption>Subperiods</caption></table></div>
+    </div>
+    <div class="dash-two">
+      <div class="dash-tablewrap"><table class="dash-table" id="t-mkt"><caption>Market exposure against SPY (realized, holdout)</caption></table></div>
+      <div class="dash-commentary" id="robust-notes"></div>
+    </div>
+  </section>
+
+  <section class="dash-sec" id="s-method">
+    <h2><span>7</span> Method and limitations</h2>
+    <div class="dash-method" id="method"></div>
+  </section>
+</div>
