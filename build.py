@@ -36,7 +36,7 @@ EMAIL = load_email()
 NAV = [("Work", "/projects/"), ("Tools", "/tone-analyzer/"), ("Vlogs", "/vlogs/"),
        ("About", "/about/"), ("Contact", "/contact/")]
 
-CATEGORIES = {"equity": "Equity research", "workflow": "Systems & workflows", "academic": "Academic research", "engineering": "Engineering"}
+CATEGORIES = {"portfolio": "Portfolio management", "equity": "Equity research", "workflow": "Systems & workflows", "academic": "Academic research", "engineering": "Engineering"}
 
 e = html.escape
 
@@ -290,7 +290,7 @@ def build_project(p, prev_p, next_p):
       <h1>{e(p['title'])}</h1>
       <p class="question">{e(p['question'])}</p>
       <div class="actions">
-        <a class="btn" href="#files">Read the files {icon('arrow')}</a>
+        <a class="btn" href="#files">Read the files {icon('arrow')}</a>{f'<a class="btn" href="{e(p["live_url"])}">Open the live dashboard {icon("arrow")}</a>' if p.get("live_url") else ""}
         <a class="btn ghost" href="{repo_url}" target="_blank" rel="noopener">{icon('github')} Full project on GitHub</a>
       </div>
     </div>

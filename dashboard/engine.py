@@ -134,6 +134,9 @@ def main():
                dict(rule="U.S. at least 60% of equity (home bias)", value=float(w[idx["SPY"]] / eq), fmt="pct", ok=w[idx["SPY"]] / eq >= L["us_share_of_equity_min"]),
                dict(rule="Largest sector at most 30% (UW: REITs are one sector)", value=float(w[idx["VNQ"]]), fmt="pct", ok=w[idx["VNQ"]] <= L["sector_max"]),
                dict(rule="Realized volatility at most the 70/30 benchmark's", value=mp["vol"], fmt="pct", ok=mp["vol"] <= mb["vol"] + 1e-12, note=f"benchmark {mb['vol']:.2%}"),
+               dict(rule="Tracking error against the 70/30 benchmark at most 3% a year", value=mp["te"], fmt="pct", ok=bool(mp["te"] <= 0.03)),
+               dict(rule="Foreign currency exposure, unhedged by policy", value=float(w[idx["VEA"]] + w[idx["EEM"]]), fmt="pct", ok=True,
+                    note="information: developed ex-U.S. and emerging equity"),
                dict(rule="Drawdown smaller than 25% (Board reporting trigger)", value=mp["max_dd"], fmt="pct", ok=mp["max_dd"] > -L["drawdown_trigger"]),
                dict(rule="No leverage, no derivatives, long only", value=None, fmt="text", ok=bool((w >= -1e-12).all() and abs(w.sum() - 1) < 1e-9)),
                dict(rule="Liquidity: at least 25% convertible to cash within a month", value=1.0, fmt="pct", ok=True, note="all holdings are daily-traded ETFs")]

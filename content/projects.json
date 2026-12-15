@@ -1,5 +1,57 @@
 [
   {
+    "id": "uw-endowment",
+    "title": "Institutional Portfolio Development",
+    "category": "portfolio",
+    "kind": "Portfolio management",
+    "date": "December 2026",
+    "cover": {
+      "headline": "UW Endowment Model Portfolio",
+      "label": "Live portfolio",
+      "sub": "$6.7B · seven ETFs · tracked daily",
+      "tone": "blue"
+    },
+    "question": "Can a liquid seven-ETF portfolio meet the University of Washington endowment's investment policy, and how does it hold up when markets break?",
+    "role": "Independent project: investment policy, capital market expectations, optimization, testing and the live dashboard (code written with Claude Code)",
+    "methods": [
+      "IPS and capital market expectations",
+      "Mean-variance optimization",
+      "Backtests, scenarios and Monte Carlo",
+      "Live portfolio monitoring"
+    ],
+    "takeaway": "The allocation beat UW's 70/30 benchmark by about 0.6 points a year over 2010-2026 at similar risk, but lagged it over the last ten years, and a 2022-type rate shock is its main risk.",
+    "summary": "A model portfolio for the University of Washington's $6.7B endowment: IPS, consensus capital market expectations, mean-variance optimization, stress tests and a live monitoring dashboard.",
+    "overview": [
+      "A hypothetical model portfolio for the University of Washington Consolidated Endowment Fund, starting at its $6,707 million value on June 30, 2026. The investment policy statement follows the CFA endowment format with UW's own policy: 4.75% spending, a 6.85% nominal return objective, growth assets of 60%-90%, a U.S. home bias and no alternatives.",
+      "Ten-year expected returns, volatilities and correlations are the consensus of J.P. Morgan's and Invesco's 2026 capital market assumptions. Mean-variance optimization in Python and Excel chose seven asset-class ETFs within the policy ranges, at the 70/30 benchmark's expected volatility: 7.0% expected return at 11.6% volatility.",
+      "The allocation was backtested against UW's benchmark, stress-tested in four historical crises and 40,000 Monte Carlo simulations, and checked for drift and rebalancing. It is now tracked every trading day on a live dashboard with risk-adjusted performance, drawdowns, drift and 17 policy checks. Not affiliated with the University of Washington; not investment advice."
+    ],
+    "files": [
+      {
+        "label": "Results note",
+        "name": "Results Note.md",
+        "src": "/files/uw-endowment/results-note.md",
+        "github": "content/files/uw-endowment/results-note.md"
+      },
+      {
+        "label": "Investment policy statement",
+        "name": "Investment Policy Statement.pdf",
+        "src": "/files/uw-endowment/investment-policy-statement.pdf",
+        "github": "content/files/uw-endowment/investment-policy-statement.pdf"
+      },
+      {
+        "label": "Dashboard engine (Python)",
+        "name": "engine.py",
+        "src": "https://raw.githubusercontent.com/bhattdipen9/dipenwho-site/main/dashboard/engine.py",
+        "github": "dashboard/engine.py"
+      }
+    ],
+    "repo": "dipenwho-site",
+    "repo_url": "https://github.com/bhattdipen9/dipenwho-site/tree/main/dashboard",
+    "browse_repo": false,
+    "live_url": "/endowment-dashboard/"
+  },
+  {
     "id": "amd",
     "title": "AMD Equity Research",
     "category": "equity",
