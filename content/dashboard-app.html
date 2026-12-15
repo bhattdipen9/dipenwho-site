@@ -1,0 +1,86 @@
+<div class="dash" id="dash" aria-busy="true">
+  <div class="dash-bar">
+    <p class="dash-asof" id="asof">Loading the latest data…</p>
+    <button class="btn ghost dash-print" type="button" id="print-report">Print committee report</button>
+  </div>
+  <p class="dash-note" role="note"><strong>Hypothetical model portfolio.</strong> An independent academic project following the CFA Institute Portfolio Development and Construction module. It is not affiliated with or endorsed by the University of Washington, holds no real money, and is not investment advice. Prices: Yahoo Finance adjusted closes, updated after each U.S. trading day.</p>
+  <p class="dash-note warn" id="short-note" hidden>Less than one year of history: annualized figures are shown for completeness but are not yet meaningful.</p>
+
+  <nav class="dash-toc" aria-label="Report sections">
+    <a href="#s-objectives">1 Objectives</a><a href="#s-summary">2 Summary</a><a href="#s-performance">3 Performance</a>
+    <a href="#s-assets">4 Asset classes</a><a href="#s-holdings">5 Holdings &amp; rebalancing</a><a href="#s-compliance">6 Compliance</a>
+    <a href="#s-risk">7 Risk</a><a href="#s-strategy">8 Strategy evidence</a><a href="#s-method">9 Method</a>
+  </nav>
+
+  <section class="dash-sec" id="s-objectives">
+    <h2><span>1</span> Key investment objectives</h2>
+    <div class="dash-grid3" id="objectives"></div>
+  </section>
+
+  <section class="dash-sec" id="s-summary">
+    <h2><span>2</span> Executive summary</h2>
+    <div class="dash-kpis" id="kpis"></div>
+    <div class="dash-commentary" id="commentary"></div>
+  </section>
+
+  <section class="dash-sec" id="s-performance">
+    <h2><span>3</span> Performance against objective and benchmark</h2>
+    <figure class="dash-fig"><figcaption>Growth of $100 since inception</figcaption><div class="dash-chart tall"><canvas id="c-growth" role="img" aria-label="Growth of 100 dollars: portfolio, benchmark and objective"></canvas></div></figure>
+    <div class="dash-two">
+      <div class="dash-tablewrap"><table class="dash-table" id="t-metrics"><caption>Risk and return metrics since inception (daily returns)</caption></table></div>
+      <div>
+        <figure class="dash-fig"><figcaption>Drawdown from peak</figcaption><div class="dash-chart"><canvas id="c-dd" role="img" aria-label="Portfolio drawdown from previous peak"></canvas></div></figure>
+        <figure class="dash-fig"><figcaption>Rolling 1-month return</figcaption><div class="dash-chart"><canvas id="c-roll" role="img" aria-label="Rolling one-month return, portfolio and benchmark"></canvas></div></figure>
+      </div>
+    </div>
+    <figure class="dash-fig"><figcaption>Distribution of daily portfolio returns</figcaption><div class="dash-chart"><canvas id="c-hist" role="img" aria-label="Histogram of daily portfolio returns"></canvas></div><p class="dash-small" id="hist-note"></p></figure>
+  </section>
+
+  <section class="dash-sec" id="s-assets">
+    <h2><span>4</span> Asset classes: returns and contribution</h2>
+    <div>
+      <div class="dash-tablewrap"><table class="dash-table" id="t-assets"><caption>Since inception, against our capital market expectations (10-year, annual)</caption></table></div>
+      <figure class="dash-fig"><figcaption>Contribution to portfolio return (percentage points)</figcaption><div class="dash-chart"><canvas id="c-contrib" role="img" aria-label="Contribution of each asset class to portfolio return"></canvas></div></figure>
+    </div>
+  </section>
+
+  <section class="dash-sec" id="s-holdings">
+    <h2><span>5</span> Holdings, drift and rebalancing</h2>
+    <div class="dash-two">
+      <figure class="dash-fig"><figcaption>Current weight against target (band ±5 points)</figcaption><div class="dash-chart"><canvas id="c-alloc" role="img" aria-label="Current weights against strategic targets"></canvas></div></figure>
+      <div class="dash-tablewrap"><table class="dash-table" id="t-holdings"><caption>Holdings and trades needed to return to target</caption></table></div>
+    </div>
+    <div class="dash-tablewrap"><table class="dash-table" id="t-events"><caption>Cash flows and rebalancing log</caption></table></div>
+  </section>
+
+  <section class="dash-sec" id="s-compliance">
+    <h2><span>6</span> Compliance with the investment policy</h2>
+    <ul class="dash-checks" id="checks"></ul>
+  </section>
+
+  <section class="dash-sec" id="s-risk">
+    <h2><span>7</span> Risk and diversification</h2>
+    <div class="dash-seg" role="group" aria-label="Correlation source">
+      <button type="button" class="chip" data-corr="realized" aria-pressed="true">Realized since inception</button>
+      <button type="button" class="chip" data-corr="cme" aria-pressed="false">Expected (our CME)</button>
+    </div>
+    <div class="dash-tablewrap"><table class="dash-table dash-heat" id="t-corr"><caption>Correlation matrix</caption></table></div>
+  </section>
+
+  <section class="dash-sec" id="s-strategy">
+    <h2><span>8</span> Strategy evidence (model, before inception)</h2>
+    <div>
+      <div class="dash-tablewrap"><table class="dash-table" id="t-saa"><caption>Strategic asset allocation and capital market expectations</caption></table></div>
+      <div class="dash-tablewrap"><table class="dash-table" id="t-backtest"><caption>Backtests of the SAA (monthly, rebalanced)</caption></table></div>
+    </div>
+    <div>
+      <div class="dash-tablewrap"><table class="dash-table" id="t-scen"><caption>Historical stress scenarios</caption></table></div>
+      <div class="dash-tablewrap"><table class="dash-table" id="t-mc"><caption>Monte Carlo: 10,000 simulations of each scenario (average annual return)</caption></table></div>
+    </div>
+  </section>
+
+  <section class="dash-sec" id="s-method">
+    <h2><span>9</span> Method and data</h2>
+    <div class="dash-method" id="method"></div>
+  </section>
+</div>

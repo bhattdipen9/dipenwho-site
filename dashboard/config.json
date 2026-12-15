@@ -1,0 +1,97 @@
+{
+ "portfolio": "UW CEF liquid ETF model portfolio",
+ "inception": "2026-06-30",
+ "start_value": 6707000000,
+ "assets": [
+  {
+   "ticker": "SPY",
+   "name": "U.S. large cap equity",
+   "group": "growth",
+   "target": 0.35,
+   "min": 0.35,
+   "max": 0.5
+  },
+  {
+   "ticker": "VEA",
+   "name": "Developed ex-U.S. equity",
+   "group": "growth",
+   "target": 0.10477997,
+   "min": 0.1,
+   "max": 0.2
+  },
+  {
+   "ticker": "EEM",
+   "name": "Emerging markets equity",
+   "group": "growth",
+   "target": 0.0788582,
+   "min": 0.05,
+   "max": 0.15
+  },
+  {
+   "ticker": "IEF",
+   "name": "U.S. intermediate Treasuries",
+   "group": "defensive",
+   "target": 0.15636183,
+   "min": 0.1,
+   "max": 0.25
+  },
+  {
+   "ticker": "LQD",
+   "name": "U.S. investment grade corporate bonds",
+   "group": "defensive",
+   "target": 0.15,
+   "min": 0.05,
+   "max": 0.15
+  },
+  {
+   "ticker": "VNQ",
+   "name": "U.S. REITs",
+   "group": "growth",
+   "target": 0.15,
+   "min": 0.05,
+   "max": 0.15
+  },
+  {
+   "ticker": "BIL",
+   "name": "Cash (T-bills)",
+   "group": "defensive",
+   "target": 0.01,
+   "min": 0.01,
+   "max": 0.02
+  }
+ ],
+ "band": 0.05,
+ "trading_cost": 0.001,
+ "spending_rate": 0.0475,
+ "spending": "4.75% of the opening value, set for fiscal year 2027, paid in four equal quarterly amounts at quarter-end",
+ "objective_nominal": 0.0685,
+ "benchmark": {
+  "name": "UW 70/30 benchmark (70% MSCI ACWI / 30% U.S. intermediate Treasuries)",
+  "parts": [
+   {
+    "ticker": "ACWI",
+    "weight": 0.7,
+    "proxy": "iShares MSCI ACWI ETF"
+   },
+   {
+    "ticker": "VGIT",
+    "weight": 0.3,
+    "proxy": "Vanguard Intermediate-Term Treasury ETF (Bloomberg US Treasury 3-10 Year)"
+   }
+  ]
+ },
+ "limits": {
+  "growth": [
+   0.6,
+   0.9
+  ],
+  "defensive": [
+   0.1,
+   0.4
+  ],
+  "us_share_of_equity_min": 0.6,
+  "vol_limit": 0.116429,
+  "drawdown_trigger": 0.25,
+  "sector_max": 0.3
+ }
+}

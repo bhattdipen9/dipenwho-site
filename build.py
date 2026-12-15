@@ -251,6 +251,12 @@ def build_projects(projects):
 <section class="container section tight">
   <div class="chips" role="group" aria-label="Filter projects">{chips}<span class="sr" id="filter-status" aria-live="polite"></span></div>
   <div class="grid cards">{cards}</div>
+  <a class="tool-row" href="/endowment-dashboard/">
+    <span class="eyebrow">Live dashboard</span>
+    <strong>UW endowment model portfolio</strong>
+    <span class="muted">An ETF model portfolio for the University of Washington endowment, tracked daily against its objective, benchmark and policy.</span>
+    <span class="link-arrow">Open {icon('arrow')}</span>
+  </a>
   <a class="tool-row" href="/tone-analyzer/">
     <span class="eyebrow">Interactive tool</span>
     <strong>ER Tone Analyzer</strong>
@@ -430,6 +436,23 @@ def build_tone():
          head_extra='<link rel="stylesheet" href="/tone-analyzer/css/styles.css">', scripts=scripts)
 
 
+def build_dashboard():
+    app = (ROOT / "content" / "dashboard-app.html").read_text(encoding="utf-8")
+    body = f"""
+<section class="container page-head">
+  <p class="eyebrow">Live portfolio dashboard</p>
+  <h1>UW endowment model portfolio</h1>
+  <p class="lead">A liquid ETF model portfolio for the University of Washington Consolidated Endowment Fund, built with the CFA Institute portfolio construction process and tracked every trading day since 1 July 2026: performance against the return objective and the 70/30 benchmark, risk, drift and rebalancing, and compliance with the investment policy.</p>
+</section>
+<div class="container">{app}</div>
+"""
+    scripts = ('<script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>'
+               '<script defer src="/endowment-dashboard/js/dashboard.js"></script>')
+    page("/endowment-dashboard/", "UW endowment model portfolio", body, active="Tools",
+         description="Live dashboard of a hypothetical ETF model portfolio for the University of Washington endowment: performance, risk, rebalancing and compliance, updated daily.",
+         head_extra='<link rel="stylesheet" href="/endowment-dashboard/css/dashboard.css">', scripts=scripts)
+
+
 def build_404():
     body = """
 <section class="container page-head notfound">
@@ -442,7 +465,7 @@ def build_404():
 
 
 def build_meta(projects):
-    paths = ["/", "/projects/", "/tone-analyzer/", "/about/", "/contact/", "/vlogs/"] + [
+    paths = ["/", "/projects/", "/tone-analyzer/", "/endowment-dashboard/", "/about/", "/contact/", "/vlogs/"] + [
         f"/projects/{p['id']}/" for p in projects]
     urls = "".join(f"<url><loc>{SITE}{u}</loc></url>" for u in paths)
     (OUT / "sitemap.xml").write_text(
@@ -466,6 +489,7 @@ def main():
     build_contact()
     build_vlogs()
     build_tone()
+    build_dashboard()
     build_404()
     build_meta(projects)
     print(f"Built {len(projects)} projects into {OUT}" + ("" if EMAIL else " (no email set: email links left out)"))
